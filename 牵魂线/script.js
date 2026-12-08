@@ -245,6 +245,7 @@
     g.fillStyle=shade;g.fillRect(point.x-rx,point.y-ry,rx*2,ry*2);
     g.drawImage(images.puppet,0,0,1000,1000);return c;
   }
+
   function shoulderSocket(point){
     const c=document.createElement('canvas');c.width=c.height=1000;const g=c.getContext('2d');
     g.beginPath();g.arc(point.x,point.y,25,0,TAU);g.clip();
@@ -253,6 +254,7 @@
     g.drawImage(images.puppet,345,365,28,28,point.x-25,point.y-25,50,50);
     return c;
   }
+
   function buildMesh(){
     bodyParts.torso=document.createElement('canvas');bodyParts.torso.width=bodyParts.torso.height=1000;
     const c=bodyParts.torso.getContext('2d');c.drawImage(images.puppet,0,0,1000,1000);c.globalCompositeOperation='destination-out';
@@ -268,6 +270,7 @@
       bodyParts[side+'ShoulderSocket']=shoulderSocket(RIG[side+'Shoulder']);
     }
   }
+
   function rotate(p,pivot,angle){const x=p.x-pivot.x,y=p.y-pivot.y,c=Math.cos(angle),s=Math.sin(angle);return{x:pivot.x+x*c-y*s,y:pivot.y+x*s+y*c};}
   function rootAngle(){return state.tilt*.12+Math.sin(state.clock*.9)*.013+state.recoil*.035;}
   function armAngles(side){const left=side==='left',lift=left?state.armL:state.armR;return {shoulder:(left?1:-1)*lift*1.05+state.tilt*(left?1.1:-.85),elbow:(left?-1:1)*(lift*.2+Math.abs(state.tilt)*.7)};}
@@ -643,8 +646,8 @@
   window.TheatreApp={
     ready:appReady,
     characters:[
-      {id:'clown',nameZh:'红发女孩',nameEn:'Scarlet Doll',image:'assets/character-clown.webp'},
-      {id:'wood',nameZh:'木质人偶',nameEn:'Wooden Puppet',image:'assets/character-wood.png'}
+      {id:'clown',nameZh:'红发女孩',nameEn:'Scarlet Doll',image:'https://res.cloudinary.com/zwdcilnn/image/upload/v1796713241/character-clown.webp'},
+      {id:'wood',nameZh:'木质人偶',nameEn:'Wooden Puppet',image:'https://res.cloudinary.com/zwdcilnn/image/upload/v1796713447/character-wood.webp'}
     ],
     get paused(){return state.paused;},
     getCharacter(){return activeCharacter;},
