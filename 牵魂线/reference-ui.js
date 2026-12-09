@@ -29,7 +29,7 @@
   function syncCameraLabel() {
     const label = original($('cameraText'));
     $('cameraButton').dataset.liveLabel = String(
-      label !== '开启体感' || window.TheatreI18n?.language === 'en',
+      label !== '演出开始' || window.TheatreI18n?.language === 'en',
     );
     $('cameraButton').setAttribute('aria-label', $('cameraText').textContent);
     $('cameraButton').dataset.longLabel = String(
@@ -93,7 +93,7 @@
   // Avoid observer feedback: classList toggles only when the state differs.
   updateQuest();
   $('mouseModeButton').onclick = () => {
-    if (original($('cameraText')) !== '开启体感') $('cameraButton').click();
+    if (original($('cameraText')) !== '演出开始') $('cameraButton').click();
     $('modeLabel').textContent = '鼠标排演';
     $('scene').focus();
   };

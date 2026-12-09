@@ -7,7 +7,7 @@
   for(const selector of ['.entry-eye-wrap','#entryMenu','#entryLanguage'])stage.append(root.querySelector(selector));
   root.classList.add('entry-art-restored');
   new MutationObserver(()=>{if(!root.classList.contains('entry-art-restored'))root.classList.add('entry-art-restored')}).observe(root,{attributes:true,attributeFilter:['class']});
-  const image='assets/entry-restored/reference.png';
+  const image='https://res.cloudinary.com/zwdcilnn/image/upload/v1796794151/reference.webp';
   root.querySelector('.entry-eye-wrap').innerHTML=`<svg class="entry-eye-svg" viewBox="0 0 1670 941" aria-hidden="true">
     <defs>
       <filter id="entryMenuInk" color-interpolation-filters="sRGB"><feColorMatrix type="luminanceToAlpha" result="lum"/><feComponentTransfer in="lum" result="ink"><feFuncA type="linear" slope="3" intercept="-.25"/></feComponentTransfer><feComposite in="SourceGraphic" in2="ink" operator="in"/></filter>

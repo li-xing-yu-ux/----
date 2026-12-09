@@ -4,7 +4,7 @@
     '右手已校准。大拇指、小拇指抬臂；食指、无名指抬腿。':
       'Right hand calibrated. Thumb / little finger: arms. Index / ring finger: legs.',
     牵魂线: 'THE STRINGKEEPER',
-    开启体感: 'Start Motion',
+    演出开始: 'Start the Show',
     关闭体感: 'Stop Motion',
     '连接中 · 可取消': 'Connecting · Cancel',
     '加载本地识别 · 可取消': 'Loading · Cancel',
@@ -67,8 +67,8 @@
     '鼠标 · 自由排演': 'Mouse · Free rehearsal',
     '移动鼠标牵线，按住鼠标或空格蓄力，松开投掷。Q / E 分别抬起两臂，Z / C 分别抬起两腿，A / D 模拟歪头，滚轮或 [ / ] 控制远近。手机可在舞台拖动并长按蓄力。':
       'Move the mouse to guide the puppet. Hold the mouse button or Space to charge, then release to cast. Q / E raise the arms; Z / C raise the legs; A / D twist the body. Scroll or press [ / ] to change distance. On touchscreens, drag to move and hold to charge.',
-    '用浏览器打开本地网页，开启体感并允许摄像头。首次加载识别组件可能需要片刻。没有摄像头时也能完整游玩；画面里始终不会出现摄像头窗口。':
-      'Open the page in your browser, start Motion mode, and allow camera access. The first load may take a moment. You can also play with a mouse. Camera footage never appears on the stage.',
+    '用浏览器打开本地网页，点击「演出开始」并允许使用摄像头。首次加载识别组件可能需要片刻。没有摄像头时也能完整游玩；画面里始终不会出现摄像头窗口。':
+      'Open the page in your browser, choose Start the Show, and allow camera access. The first load may take a moment. You can also play with a mouse. Camera footage never appears on the stage.',
     '正在唤醒雾中的剧场…': 'Waking the theatre in the mist…',
     '场景素材未能加载。请确认 script.js 文件完整，重新解压后再打开。':
       'Scene assets could not load. Check that script.js is complete, then extract the project again.',

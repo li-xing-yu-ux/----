@@ -1,5 +1,5 @@
 /* Fixed art coordinates preserve the proportions of the approved 1670×941 image. */
-.entry-art-restored{background:#01000b url('assets/entry-restored/background.png') center/cover no-repeat}
+.entry-art-restored{background:#01000b url('https://res.cloudinary.com/zwdcilnn/image/upload/v1796794148/background.webp') center/cover no-repeat}
 .entry-art-restored .entry-atmosphere{display:none}
 .entry-art-stage{position:absolute;left:50%;top:50%;width:min(100vw,177.471vh);height:min(100vh,56.3473vw);transform:translate(-50%,-50%);container-type:size;pointer-events:none}
 .entry-art-stage button{pointer-events:auto}
@@ -15,13 +15,13 @@
 .entry-art-restored .entry-menu>button{padding:0!important;width:100%;min-width:0;height:100%;margin:0;background-repeat:no-repeat;white-space:nowrap;font-size:0!important;letter-spacing:0;text-indent:0;color:transparent;text-shadow:none;opacity:1;transition:filter .2s}
 .entry-art-restored .entry-menu>button:before,.entry-art-restored .entry-menu>button:after{display:none}
 .entry-art-restored .entry-menu>button:hover{color:transparent;filter:brightness(1.2);text-shadow:none}
-.entry-art-restored[data-art-language=zh] #entryEnter{background-image:url('assets/entry-restored/reference.png');background-size:355.32% 1045.56%;background-position:50% 70.2%}
-.entry-art-restored[data-art-language=zh] #entryGuide{background-image:url('assets/entry-restored/reference.png');background-size:355.32% 1045.56%;background-position:50% 83.78%}
-.entry-art-restored[data-art-language=zh] #entrySettings{background-image:url('assets/entry-restored/reference.png');background-size:355.32% 1045.56%;background-position:50% 92.48%}
+.entry-art-restored[data-art-language=zh] #entryEnter{background-image:url('https://res.cloudinary.com/zwdcilnn/image/upload/v1796794151/reference.webp');background-size:355.32% 1045.56%;background-position:50% 70.2%}
+.entry-art-restored[data-art-language=zh] #entryGuide{background-image:url('https://res.cloudinary.com/zwdcilnn/image/upload/v1796794151/reference.webp');background-size:355.32% 1045.56%;background-position:50% 83.78%}
+.entry-art-restored[data-art-language=zh] #entrySettings{background-image:url('https://res.cloudinary.com/zwdcilnn/image/upload/v1796794151/reference.webp');background-size:355.32% 1045.56%;background-position:50% 92.48%}
 .entry-art-restored .entry-menu>button{mask-image:linear-gradient(#000,#000),linear-gradient(#000,#000),linear-gradient(#000,#000),linear-gradient(#000,#000);mask-size:49% 60%,34% 18%,34% 18%,58% 18%;mask-position:center 10%,left 40%,right 40%,center 94%;mask-repeat:no-repeat}
 .entry-art-restored .entry-language{background-position:98.76% 95.53%}
 .entry-art-restored[data-art-language=en] .entry-menu>button{mask:none}
-.entry-art-restored .entry-language{right:2.1%;bottom:3.1%;width:8%;height:5%;padding:0!important;font-size:0!important;color:transparent!important;background:url('assets/entry-restored/reference.png') 99% 99%/1250% 2000% no-repeat;opacity:1}
+.entry-art-restored .entry-language{right:2.1%;bottom:3.1%;width:8%;height:5%;padding:0!important;font-size:0!important;color:transparent!important;background:url('https://res.cloudinary.com/zwdcilnn/image/upload/v1796794151/reference.webp') 99% 99%/1250% 2000% no-repeat;opacity:1}
 .entry-art-restored .entry-language:before,.entry-art-restored .entry-language:after{display:none}
 .entry-art-restored[data-art-language=en] .entry-menu>button{background:none;color:#ead4a8;font-size:clamp(18px,2cqw,34px)!important;letter-spacing:.12em;text-indent:.12em}
 .entry-art-restored[data-art-language=en] .entry-menu>button:hover{color:#fff1d5}

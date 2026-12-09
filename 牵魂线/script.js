@@ -589,7 +589,7 @@
   }
   function stopCamera(){
     cameraToken++;clearTimeout(initTimer);cameraWorker?.terminate();cameraWorker=null;closeDetector(mainHands);closeDetector(mainFace);mainHands=mainFace=null;cameraEngine='off';modelUrls=null;cameraStream?.getTracks().forEach(track=>track.stop());cameraStream=null;$('cameraVideo').pause();$('cameraVideo').srcObject=null;workerUrls.forEach(url=>URL.revokeObjectURL(url));workerUrls=[];state.mode='mouse';state.phase='off';inFlight=false;clearInput();state.targetArmL=state.targetArmR=state.targetTilt=0;state.seenLeft=state.seenRight=state.seenFace=false;
-    $('tracking').hidden=true;$('statusDot').classList.remove('live');$('modeLabel').textContent='鼠标排演';setCameraLabel('开启体感');$('inputHint').innerHTML='移动鼠标牵线 <span>·</span> 按住蓄力，松开投掷';$('shortcutLine').hidden=false;
+    $('tracking').hidden=true;$('statusDot').classList.remove('live');$('modeLabel').textContent='鼠标排演';setCameraLabel('演出开始');$('inputHint').innerHTML='移动鼠标牵线 <span>·</span> 按住蓄力，松开投掷';$('shortcutLine').hidden=false;
   }
   async function startCamera(){
     if(state.paused)return;
@@ -699,7 +699,7 @@
           image.src = 'data:image/webp;base64,' + ASSETS[name];
         } : reject;
         image.src = name === 'background'
-          ? 'assets/game-indigo/background.png?v=4-cobalt'
+          ? 'https://res.cloudinary.com/zwdcilnn/image/upload/v1796794371/background-before-harmony.webp'
           : 'data:image/webp;base64,' + ASSETS[name];
       })));
       prepareStageBackground();

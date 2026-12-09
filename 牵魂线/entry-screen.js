@@ -44,7 +44,7 @@
       mouseTitle: '鼠标 · 排演',
       mouseBody:
         '移动鼠标牵线，按住蓄力，松开投掷。Q / E 抬臂，Z / C 抬腿，A / D 扭曲，滚轮控制远近。',
-      privacy: '摄像头只在你点击“开启体感”后启动，影像仅在本机识别。',
+      privacy: '摄像头只在你点击「演出开始」后启动，影像仅在本机识别。',
       sensitivity: '牵线灵敏度',
       intensity: '魔法强度',
       gentle: '柔和模式',
@@ -90,7 +90,7 @@
       mouseBody:
         'Move to guide, hold to charge, release to cast. Q / E raise the arms, Z / C move the legs, A / D twist, and scroll changes distance.',
       privacy:
-        'Your camera starts only when you choose Start Motion. Frames are processed on your device.',
+        'Your camera starts only when you choose Start the Show. Frames are processed on your device.',
       sensitivity: 'Movement sensitivity',
       intensity: 'Spell intensity',
       gentle: 'Gentle mode',
