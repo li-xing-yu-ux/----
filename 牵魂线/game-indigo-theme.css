@@ -13,7 +13,7 @@ html:not([lang='en']) #theatre[data-game-theme] .shortcut-line,
 #theatre[data-game-theme] .charge-readout:before,
 #theatre[data-game-theme] .charge-readout:after,
 html[lang='en'] #theatre[data-game-theme] .identity .emblem {
-  background-image: url('img/reference-ui-source.webp');
+  background-image: url('https://res.cloudinary.com/zwdcilnn/image/upload/v1796713461/reference-ui-source.webp');
 }
 #theatre[data-game-theme] nav button,
 #theatre[data-game-theme] #languageButton,
