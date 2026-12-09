@@ -22,6 +22,7 @@
     '魔法 · 爆散': 'Magic · Burst',
     声音开启: 'Sound on',
     声音关闭: 'Sound off',
+    '背景音乐暂时无法播放。': 'Background music is unavailable.',
     开启声音: 'Turn sound on',
     关闭声音: 'Mute sound',
     玩法手记: 'How to play',
