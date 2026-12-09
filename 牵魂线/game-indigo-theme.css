@@ -1,0 +1,133 @@
+/* Palette shared with the approved indigo entrance and gameplay reference. */
+#theatre[data-game-theme='indigo'] {
+  --game-gold: #e7d3a7;
+  --game-muted: #b8aa8f;
+  --ivory: var(--game-gold);
+  color: var(--game-gold);
+  background: #030016;
+}
+html:not([lang='en']) #theatre[data-game-theme] .identity,
+#theatre[data-game-theme] nav button:before,
+#theatre[data-game-theme] .ritual li:before,
+html:not([lang='en']) #theatre[data-game-theme] .shortcut-line,
+#theatre[data-game-theme] .charge-readout:before,
+#theatre[data-game-theme] .charge-readout:after,
+html[lang='en'] #theatre[data-game-theme] .identity .emblem {
+  background-image: url('img/reference-ui-source.webp');
+}
+#theatre[data-game-theme] nav button,
+#theatre[data-game-theme] #languageButton,
+#theatre[data-game-theme] .status-line,
+#theatre[data-game-theme] #chargePercent,
+#theatre[data-game-theme] .identity h1,
+#theatre[data-game-theme] .identity p:after,
+html[lang='en'] #theatre[data-game-theme] .ritual li>div,
+html[lang='en'] #theatre[data-game-theme] .shortcut-line:after {
+  color: var(--game-gold);
+}
+#theatre[data-game-theme] #languageButton {
+  background: #07041e88!important;
+  border-color: #d7c49b70;
+}
+#theatre[data-game-theme] nav button:hover {
+  filter: drop-shadow(0 0 5px #e7d3a74d);
+}
+#theatre[data-game-theme] #soundButton.sound-off:after,
+#theatre[data-game-theme] #fullscreenButton:after,
+#theatre[data-game-theme] .divider {
+  background: #d0bc95;
+}
+#theatre[data-game-theme] .ritual ol:before {
+  background: linear-gradient(transparent,#c5b18b90 15%,#c5b18b90 85%,transparent);
+}
+#theatre[data-game-theme] .ritual li:after {border-color:#d7c49c}
+#theatre[data-game-theme] .ritual li {opacity:.64}
+#theatre[data-game-theme] .ritual li.active {
+  opacity: 1;
+  filter: drop-shadow(0 0 5px #ead7a57a);
+}
+#theatre[data-game-theme] .camera-frame,
+#theatre[data-game-theme] #cameraButton {
+  background: none;
+  clip-path: none;
+  filter: none;
+  box-shadow: none;
+}
+#theatre[data-game-theme] #cameraButton {
+  color: var(--game-gold);
+  border: 0;
+}
+#theatre[data-game-theme] #cameraButton #cameraText {
+  left: 66px;
+  right: 44px;
+  top: 6px;
+  width: auto;
+  height: 55px;
+  opacity: 1;
+  color: var(--game-gold);
+  background: none;
+  font: 30px var(--serif);
+  letter-spacing: 3px;
+  border-radius: 0;
+}
+#theatre[data-game-theme] #cameraButton[data-long-label='true'] #cameraText {
+  font-size: 17px;
+  letter-spacing: 1px;
+}
+#theatre[data-game-theme] #cameraButton:before {
+  display: block;
+  content: '';
+  position: absolute;
+  inset: 14px 0 auto;
+  height: 35px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 330 35'%3E%3Cdefs%3E%3ClinearGradient id='l' gradientUnits='userSpaceOnUse' x1='0' x2='52'%3E%3Cstop stop-color='%23e7d3a7' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%23e7d3a7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 17h51' stroke='url(%23l)'/%3E%3Cpath d='M0 17h39' stroke='url(%23l)' transform='translate(330 34) rotate(180)'/%3E%3Cpath d='m51 17 6-5 6 5-6 5z m234 0 6-5 6 5-6 5z' stroke='%23e7d3a7' fill='none'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+  pointer-events: none;
+}
+#theatre[data-game-theme] #cameraButton:after {
+  display: block;
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 78px;
+  right: 56px;
+  height: 12px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12'%3E%3Cdefs%3E%3ClinearGradient id='g' gradientUnits='userSpaceOnUse' x1='0' x2='200'%3E%3Cstop stop-color='%23e7d3a7' stop-opacity='0'/%3E%3Cstop offset='.5' stop-color='%23e7d3a7'/%3E%3Cstop offset='1' stop-color='%23e7d3a7' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 6h94m12 0h94' stroke='url(%23g)'/%3E%3Cpath d='m94 6 6-5 6 5-6 5z' fill='none' stroke='%23e7d3a7'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+  pointer-events: none;
+}
+#theatre[data-game-theme] #cameraButton:hover {filter:brightness(1.16)}
+#theatre[data-game-theme] #cameraButton:focus-visible {outline:1px solid #c3af82;outline-offset:3px}
+#theatre[data-game-theme] #mouseModeButton {
+  color:var(--game-gold);
+  background:none;
+  filter:none;
+  white-space:nowrap;
+}
+#theatre[data-game-theme] #mouseModeButton span {opacity:1;margin-left:10px;font-size:26px}
+#theatre[data-game-theme] #mouseModeButton:hover {filter:brightness(1.2)}
+#theatre[data-game-theme] .mode i {background:#e3ce9f;box-shadow:0 0 12px #e6cf9a30}
+#theatre[data-game-theme] .charge-readout {
+  border-color:#d9c39a;
+  background:radial-gradient(closest-side,#050319 88%,transparent 91%),conic-gradient(from -90deg,#e6d0a3 0 var(--charge),#27213c var(--charge) 100%);
+  box-shadow:0 0 0 3px #06031a,0 0 0 4px #c9b38b,0 0 calc(22px * var(--charge-glow)) #cdb77b66;
+}
+#theatre[data-game-theme] .charge-readout.charging #chargePercent {text-shadow:0 0 8px #e3cc9866}
+#theatre[data-game-theme] .settings,
+#theatre[data-game-theme] #guide {
+  color:#e8d9bb;
+  background:linear-gradient(140deg,#111029f5,#06051cf5);
+  border-color:#bdab814d;
+}
+#theatre[data-game-theme] #guide h2,
+#theatre[data-game-theme] #guide h3,
+#theatre[data-game-theme] .settings h2 {color:var(--game-gold)}
+#theatre[data-game-theme] input {accent-color:#d6c08e}
+.entry-game-toolbar {
+  background:none;
+  border:0;
+  backdrop-filter:none;
+  color:#d9c49c;
+  font-family:'STSong','SimSun',serif;
+}
+.entry-game-toolbar i {background:#cdb78966}
+.entry-game-toolbar button {font-family:inherit;font-size:13px}
+@media(max-width:650px){.entry-game-toolbar button{font-size:10px}}

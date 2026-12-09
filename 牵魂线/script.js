@@ -44,7 +44,7 @@
   let surfaceW=0,surfaceH=0,pixelRatio=1,dragStart=null,audio=null,audioMaster=null,chargeHum=null;
   const fogCanvas=document.createElement('canvas');fogCanvas.width=256;fogCanvas.height=128;
   const fogCtx=fogCanvas.getContext('2d');
-  const fogGradient=fogCtx.createRadialGradient(128,64,0,128,64,110);fogGradient.addColorStop(0,'rgba(146,184,218,.16)');fogGradient.addColorStop(1,'rgba(146,184,218,0)');fogCtx.fillStyle=fogGradient;fogCtx.fillRect(0,0,256,128);
+  const fogGradient=fogCtx.createRadialGradient(128,64,0,128,64,110);fogGradient.addColorStop(0,'rgba(76,81,177,.12)');fogGradient.addColorStop(1,'rgba(76,81,177,0)');fogCtx.fillStyle=fogGradient;fogCtx.fillRect(0,0,256,128);
   function message(text,duration=5000){$('message').textContent=text;clearTimeout(messageTimer);if(duration)messageTimer=setTimeout(()=>{$('message').textContent=state.mode==='camera'?'右手牵线，左手施法。':'你牵动它。又是谁，牵动你？';},duration);}
   function error(text){$('errorText').textContent=text;$('errorBanner').hidden=false;}
   function circle(x,y,r,fill){ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fillStyle=fill;ctx.fill();}
@@ -286,9 +286,9 @@
   function pivot(point,angle){ctx.translate(point.x,point.y);ctx.rotate(angle);ctx.translate(-point.x,-point.y);}
   function drawPuppet(){
     ctx.save();ctx.translate(state.x,848);ctx.scale(1,.18);glow(0,0,100*state.depth,'#0206129a');ctx.restore();
-    const anchors=[{x:510,y:192},{x:607,y:217},{x:1018,y:231},{x:1140,y:236}];
+    const anchors=[{x:487,y:223},{x:576,y:267},{x:1063,y:263},{x:1171,y:218}];
     const attachments=[deform(RIG.leftHand),activeCharacter==='wood'?toWorld({x:RIG.head.x,y:22}):deform({x:500,y:22}),deform(RIG.rightHand),deform(RIG.rightKnee)];
-    ctx.save();ctx.strokeStyle=activeCharacter==='wood'?'#d8875baf':'#97cce5b0';ctx.lineWidth=.95;
+    ctx.save();ctx.strokeStyle=activeCharacter==='wood'?'#d8b48faf':'#c9c4dab0';ctx.lineWidth=.95;
     attachments.forEach((end,i)=>{const start=anchors[i];ctx.beginPath();ctx.moveTo(start.x,start.y);ctx.quadraticCurveTo((start.x+end.x)/2+Math.sin(state.clock+i)*2,(start.y+end.y)/2,end.x,end.y);ctx.stroke();});
     line({x:470,y:209},deform(RIG.leftKnee),'#91bce46b',.7);ctx.restore();
     ctx.save();ctx.translate(state.x,state.y);ctx.scale(CONFIG.puppetSize*state.depth/1000,CONFIG.puppetSize*state.depth/1000);ctx.rotate(rootAngle());ctx.translate(-500,-500);
@@ -306,11 +306,84 @@
   const dust=Array.from({length:55},()=>({x:rand(100,W-100),y:rand(200,H-120),phase:rand(0,TAU),speed:rand(3,10),radius:rand(.5,1.7)}));
   const silverOrb=document.createElement('canvas'),blueOrb=document.createElement('canvas');
   silverOrb.width=silverOrb.height=blueOrb.width=blueOrb.height=768;
+  const stageLighting = document.createElement('canvas');
+  stageLighting.width = 418;
+  stageLighting.height = 235;
+  const lightingCtx = stageLighting.getContext('2d');
+  lightingCtx.scale(stageLighting.width / W, stageLighting.height / H);
+  // Keep the cobalt at the edges. A veil over the robe softens it behind the doll.
+  lightingCtx.save();
+  lightingCtx.translate(W * .5, H * .345);
+  lightingCtx.scale(1, .53);
+  const robeVeil = lightingCtx.createRadialGradient(0, 0, 40, 0, 0, 535);
+  robeVeil.addColorStop(0, 'rgba(6, 11, 42, .72)');
+  robeVeil.addColorStop(.52, 'rgba(6, 11, 42, .46)');
+  robeVeil.addColorStop(1, 'rgba(6, 11, 42, 0)');
+  lightingCtx.fillStyle = robeVeil;
+  lightingCtx.fillRect(-535, -535, 1070, 1070);
+  lightingCtx.restore();
+
+  // A soft cobalt pool carries the surrounding fog into the center of the stage.
+  lightingCtx.save();
+  lightingCtx.translate(W * .5, H * .63);
+  lightingCtx.scale(1, .79);
+  const cobaltPool = lightingCtx.createRadialGradient(0, 0, 30, 0, 0, 410);
+  cobaltPool.addColorStop(0, 'rgba(26, 51, 159, .32)');
+  cobaltPool.addColorStop(.5, 'rgba(15, 37, 136, .22)');
+  cobaltPool.addColorStop(1, 'rgba(15, 37, 136, 0)');
+  lightingCtx.fillStyle = cobaltPool;
+  lightingCtx.fillRect(-410, -410, 820, 820);
+  lightingCtx.restore();
+
+  const stageBackground = document.createElement('canvas');
+  stageBackground.width = W;
+  stageBackground.height = H;
+
+  function prepareStageBackground() {
+    const backdrop = stageBackground.getContext('2d');
+    backdrop.filter = 'saturate(.76)';
+    backdrop.drawImage(images.background, 0, 0, W, H);
+    backdrop.filter = 'none';
+
+    const haze = document.createElement('canvas');
+    haze.width = W;
+    haze.height = H;
+    const hazeCtx = haze.getContext('2d');
+    hazeCtx.filter = 'blur(2.6px) saturate(.62) brightness(.67)';
+    hazeCtx.drawImage(images.background, 0, 0, W, H);
+    hazeCtx.filter = 'none';
+    hazeCtx.fillStyle = 'rgba(22, 33, 62, .15)';
+    hazeCtx.fillRect(0, 0, W, H);
+
+    const mask = document.createElement('canvas');
+    mask.width = W;
+    mask.height = H;
+    const maskCtx = mask.getContext('2d');
+    const handCenters = [[521, 217], [1142, 230]];
+    for (const [x, y] of handCenters) {
+      const radius = 196;
+      maskCtx.save();
+      maskCtx.translate(x, y);
+      maskCtx.scale(1, .78);
+      const fade = maskCtx.createRadialGradient(0, 0, 30, 0, 0, radius);
+      fade.addColorStop(0, 'rgba(255, 255, 255, .92)');
+      fade.addColorStop(.66, 'rgba(255, 255, 255, .8)');
+      fade.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      maskCtx.fillStyle = fade;
+      maskCtx.fillRect(-radius, -radius, 2 * radius, 2 * radius);
+      maskCtx.restore();
+    }
+    hazeCtx.globalCompositeOperation = 'destination-in';
+    hazeCtx.drawImage(mask, 0, 0);
+    backdrop.drawImage(haze, 0, 0);
+    backdrop.drawImage(stageLighting, 0, 0, W, H);
+  }
+
   function drawBackground(){
-    ctx.drawImage(images.background,0,0,W,H);
+    ctx.drawImage(stageBackground,0,0);
     for(let i=0;i<7;i++){
       const x=((i*320+state.clock*(i%2?12:-9))%(W+600)+W+600)%(W+600)-300;
-      ctx.globalAlpha=.28;ctx.drawImage(fogCanvas,x,690+Math.sin(state.clock*.15+i)*30,650,210);
+      ctx.globalAlpha=.18;ctx.drawImage(fogCanvas,x,690+Math.sin(state.clock*.15+i)*30,650,210);
     }ctx.globalAlpha=1;
     for(const p of dust){const x=p.x+Math.sin(state.clock*.22+p.phase)*20,y=(p.y-state.clock*p.speed+H*100)%H;circle(x,y,p.radius,'#a4cae935');}
   }
@@ -615,7 +688,21 @@
   }
   async function boot(){
     try{
-      await Promise.all(['background','puppet','magicTexture','silverTexture'].map(name=>new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>{images[name]=img;resolve()};img.onerror=reject;img.src='data:image/webp;base64,'+ASSETS[name];})));
+      await Promise.all(['background','puppet','magicTexture','silverTexture'].map(name => new Promise((resolve, reject) => {
+        const image = new Image();
+        image.onload = () => {
+          images[name] = image;
+          resolve();
+        };
+        image.onerror = name === 'background' ? () => {
+          image.onerror = reject;
+          image.src = 'data:image/webp;base64,' + ASSETS[name];
+        } : reject;
+        image.src = name === 'background'
+          ? 'assets/game-indigo/background.png?v=4-cobalt'
+          : 'data:image/webp;base64,' + ASSETS[name];
+      })));
+      prepareStageBackground();
       prepareMagicTextures();buildMesh();resize();new ResizeObserver(resize).observe(canvas);updateProgress();
       try{await activateCharacter(activeCharacter);}catch(err){console.warn(err);await activateCharacter('clown');}
       $('loading').hidden=true;paintScene(0);state.pausePainted=state.paused;resolveAppReady();requestAnimationFrame(draw);
